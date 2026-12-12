@@ -1,0 +1,93 @@
+% Compile with pdfLaTeX or Tectonic.
+\documentclass[tikz,border=0pt]{standalone}
+\definecolor{plumage}{HTML}{202D43}
+\definecolor{wing}{HTML}{394E68}
+\definecolor{gold}{HTML}{FFD044}
+\definecolor{amber}{HTML}{FF982B}
+\definecolor{tangerine}{HTML}{FF671B}
+\definecolor{honey}{HTML}{FFBE36}
+\definecolor{cream}{HTML}{FFF3D2}
+\pgfdeclareverticalshading{breast}{100bp}{
+  color(0bp)=(white); color(44bp)=(white);
+  color(51bp)=(cream); color(60bp)=(honey);
+  color(68bp)=(amber); color(79bp)=(tangerine);
+  color(100bp)=(tangerine)}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round,
+                    line width=1.65mm,draw=black]
+  \fill[white] (0,0) rectangle (100,100);
+  \clip (0,0) rectangle (100,100);
+
+  % Forehead, long bill and breast
+  \draw[fill=plumage] (27,-2)
+    .. controls (24,19) and (42,30) .. (36,46)
+    .. controls (34,51) and (30,53) .. (27,54)
+    .. controls (21,56) and (15,57) .. (7,57)
+    .. controls (11,62) and (23,63) .. (30,65)
+    .. controls (35,75) and (42,78) .. (53,78)
+    .. controls (68,78) and (73,68) .. (73,55)
+    .. controls (73,34) and (87,27) .. (87,-2);
+  \draw[fill=black,line width=1.25mm] (7,57)
+    .. controls (11,62) and (23,63) .. (30,65)
+    .. controls (31,63) and (35,57) .. (27,54)
+    .. controls (21,56) and (15,57) .. cycle;
+  % Orange plate on the lower mandible
+  \fill[amber] (12,57.65)
+    .. controls (18,58.35) and (25,58.45) .. (30.8,58.35)
+    .. controls (30.55,56.85) and (29,55.55) .. (27,54.85)
+    .. controls (22,56.4) and (17,57.3) .. cycle;
+  \fill[white] (41,65) circle[radius=3.5];
+  \fill[black] (40.5,65) circle[radius=2.25];
+
+  % The nape sweeps forward to the point of the black throat.
+  \def\nape{(69.6,69.2)
+    .. controls (74,56) and (55,43) .. (42,39)}
+  \def\back{(69.6,69.2)
+    .. controls (72,65.5) and (73,60.6) .. (73,55)
+    .. controls (73,34) and (87,27) .. (87,-2)}
+  \fill[wing] \back -- (42,-2) -- (42,39)
+    .. controls (55,43) and (74,56) .. cycle;
+  \draw \back;
+
+  % The orange patch tapers along the face toward the breast.
+  \shade[top color=amber,bottom color=gold] \nape
+    .. controls (62,49) and (53,54) .. (54,62)
+    .. controls (54.6,68) and (62,71.6) .. cycle;
+  \draw[line width=1.1mm] \nape;
+
+  % Golden breast fading into white
+  \def\bib{(35.1,48)
+    .. controls (37,44) and (41,43) .. (42,39)
+    .. controls (43,36) and (52,39) .. (56,32)
+    .. controls (58,28.5) and (59,25) .. (61,22)}
+  \shade[shading=breast] \bib -- (60,-2)
+    -- (27,-2) .. controls (24,19) and (42,30) .. (36,46)
+    -- cycle;
+  \draw (27,-2) .. controls (24,19) and (42,30) .. (36,46);
+  \draw \bib;
+
+  % Short black mantle between the golden breast and the blue-grey back
+  \fill[black] (42,39)
+    .. controls (46,38) and (53,40) .. (58.8,35)
+    -- (57.6,35.2)
+    .. controls (60.3,33.6) and (61.8,30.8) .. (62.6,28.7)
+    -- (61.2,29.8)
+    .. controls (62,27.7) and (62.2,25.4) .. (64.3,23.2)
+    .. controls (62.8,23.7) and (62.7,24.4) .. (62,25)
+    -- (63,22) -- (61,22)
+    .. controls (59,25) and (58,28.5) .. (56,32)
+    .. controls (52,39) and (43,36) .. cycle;
+
+  % Near flipper
+  \draw[fill=wing] (56,-2)
+    .. controls (54,12) and (58,24) .. (64,24)
+    .. controls (72,24) and (78,8) .. (79,-2);
+
+  % Three-point crown
+  \begin{scope}[shift={(53,76)},rotate=-7]
+    \draw[fill=gold] (-13,-2) -- (-16,12) -- (-7,6)
+       -- (0,16) -- (7,6) -- (16,12) -- (13,-2)
+       .. controls (5,0) and (-5,0) .. cycle;
+  \end{scope}
+\end{tikzpicture}
+\end{document}
